@@ -160,7 +160,7 @@ Just that it is a non-linear relationship that PCA doesn't capture here. It is k
 
 > **Application:** Interestingly, we can illustrate all three examples using one application. Let's say $x_1$ is driving speed (km/h), and $x_2$ is fuel consumption (l/km). And perhaps you are trying to predict something like the CO2 emission of a car with these features. Here, we have a special case because fuel consumption reaches an optimum when we drive around 80-90 km/h. Let's say we are driving in the city and our speed drops below that range, it is likely that we need to hit the gas and brake more often, so fuel consumption rises. And when we take it to the highway and go beyond this range, aerodynamics can get pretty bad too. So Example 4 here could be the same kind of data collected from highway-only driving (speed > 90 km/h, with positive covariance), whereas Example 5 could be a mixture of both city and highway (zero covariance), and Example 6 would be city-driving only (speed < 80 km/h, negative covariance).
 
-Alright. Now, what if we look at Example 5 above, but this time in an even higher dimension?
+Alright. Now, what if we look at Example 5 again, but this time in an even higher dimension?
 
   <figure>
     <img src="example7.gif" alt="example7" style="width:41%; max-width:338px; display:block; margin:auto;">
@@ -187,15 +187,15 @@ So using PCA here is also a bad idea.
 
 Actually, if the data points are sitting along the two axes like that, it kinda indicates that they are inherently 2D, so we will be better off representing them with 2 axes. Even with a non-linear representation method (like an autoencoder), it is still not likely that we can reduce its dimension to 1.
 
-## A Few Closing Thoughts
+Alright, that's it for this blog. I've run out of examples. 😆
 
-One thing I hope these examples illustrate is that the usefulness of PCA depends heavily on the underlying structure of the data, as well as what we intend to do with it.
+## Closing Remarks
+
+One thing I hope these examples illustrate is that the usefulness of PCA depends heavily on the underlying structure of the data, and what we want to do with it.
 
 PCA is exceptionally good at what it is designed to do. Given a fixed number of dimensions, it finds the linear subspace that preserves the most variance in the data.
 
-But whether this works well for our data is an entirely different question. And perhaps this is the question we should be asking ourselves before applying PCA.
-
-Alright, that's it for this blog. I've run out of examples. 😆
+But whether this works well for our data is an entirely different question. And perhaps this is what we should be asking ourselves.
 
 I hope you enjoyed these perspectives on PCA.
 
