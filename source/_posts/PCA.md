@@ -8,7 +8,7 @@ tags: [machine learning]
 
 Given a data matrix $X \in \mathbb{R}^{m \times n}$, where each of the $m$ rows captures an observation and each of the $n$ columns stands for an attribute, PCA (Principal Component Analysis) allows us to represent this data in a lower-dimensional linear subspace. 
 
-Today, with AI, PCA can be implemented in just a few seconds. Simply understanding what it does is not enough, so in this blog, in addition to its working principals, we will also cover some intuitive ways to understand this technique, and explore a few use cases where applying PCA might or might not be a good idea.
+Today, with AI, PCA can be implemented in just a few seconds. Simply understanding what it does is not enough, so in this blog, in addition to its working principles, we will also cover some intuitive ways to understand this technique, and explore a few use cases where applying PCA might or might not be a good idea.
 
 ## What is PCA?
 
@@ -61,7 +61,7 @@ $$
 \det(A - \lambda I) = 0
 $$
 
-> **A quick note on eigendecomposition:** in practice, there are quicker ways to solve for the eigenvalues and eigenvectors than relying on the determinant (eg. QR decomposition, Singular Value Decomposition), but the idea under the hood is the same.
+> **A quick note on eigendecomposition:** in practice, there are quicker ways to solve for the eigenvalues and eigenvectors than relying on the determinant (e.g., QR decomposition, Singular Value Decomposition), but the idea under the hood is the same.
 
 After performing eigendecomposition, we will obtain 3 different matrices from $\hat{R}_x$:
 
@@ -73,7 +73,7 @@ The eigenvectors we are looking for are stored as columns in $V$.
 
 The corresponding eigenvalues are stored along the diagonal of $\Lambda$ (this symbol is capital "lambda"), and they describe how much variance there is in the direction along each corresponding eigenvector. 
 
-By sorting the eigenvalues and eigenvectors in descending order and keeping only the first $k$ sets of them, we obtain a $k$-dimensional subspace which we can use to represent the original data $X$. (ideally, $k \ll n$)
+By sorting the eigenvalues and eigenvectors in descending order and keeping only the first $k$ sets of them, we obtain a $k$-dimensional subspace which we can use to represent the original data $X$ (ideally, $k \ll n$).
 
 To encode the data into this subspace, we simply compute
 
@@ -113,7 +113,7 @@ Throughout my journey, I've come across two intuitive ways to think about PCA. I
 
 ## When is PCA useful?
 
-Now we have some basic understanding of the method, let's explore a few situations where applying PCA makes sense, and maybe more interestingly, where it doesn't.
+Now that we have some basic understanding of the method, let's explore a few situations where applying PCA makes sense, and maybe more interestingly, where it doesn't.
 
 First, consider the three sets of data below. 
 
@@ -128,11 +128,11 @@ Step 1 is going to be mean-centering the data. Afterwards, we will find the dire
 
 In this operation, do you see a problem with Example 2? 
 
-PCA doesn't really help in this case, and dropping an axis to reduce the dimension would probably be a disaster since the representation contains so much errors (the red dotted lines in the visual). 
+PCA doesn't really help in this case, and dropping an axis to reduce the dimension would probably be a disaster since the representation contains so much error (the red dotted lines in the visual). 
 
-Also, if we think about this from the algebraic perspective above, it kinda becomes obvious that PCA won't work well in this case because the data contain no covariances, so there isn't really something to do PCA on. 
+Also, if we think about this from the algebraic perspective above, it kinda becomes obvious that PCA won't work well in this case because the data contain no covariances, so there isn't really anything to do PCA on. 
 
-> **Application:** A real application to Example 1 (positive covariance) could be house size ($x_1$) vs. the number of bedrooms ($x_2$), and perhaps you are using this data to predict house prices. For example 2 (zero covariance), it could be that you are trying to predict shipping costs, using shipping distance ($x_1$) vs. package weight ($x_2$). Finally, Example 3 (negative covariance) could be predicting how likely someone is to replace their phone, given $x_1$ how long they've used it, and $x_2$ the remaining battery life.
+> **Application:** A real application to Example 1 (positive covariance) could be house size ($x_1$) vs. the number of bedrooms ($x_2$), and perhaps you are using this data to predict house prices. For Example 2 (zero covariance), it could be that you are trying to predict shipping costs, using shipping distance ($x_1$) vs. package weight ($x_2$). Finally, Example 3 (negative covariance) could be predicting how likely someone is to replace their phone, given $x_1$ how long they've used it, and $x_2$ the remaining battery life.
 
 OK. What about these three cases below?
 
@@ -149,7 +149,7 @@ Using PCA to reduce the dimensionality in this case is a bad call. In fact, we a
 
 Since the data follows the parabola of $y$ = $x^2$, $x_2$ is just $x_1$ squared, so even if we drop the second dimension, we can always reconstruct it using $x_1^2$. 
 
-Just that it is a non-linear relationship which PCA won't capture. It is kinda like changing the remaining axis into a curve, as shown below.
+Just that it is a non-linear relationship that PCA doesn't capture here. It is kinda like bending the remaining axis into a curve, as shown below. And it is amazing because the reconstruction in this case would be completely error-free.
 
   <figure>
     <img src="nonlinear_axis.gif" alt="nonlinear_axis" style="width:41%; max-width:338px; display:block; margin:auto;">
@@ -158,18 +158,19 @@ Just that it is a non-linear relationship which PCA won't capture. It is kinda l
     </figcaption>
   </figure>
 
-> **Application:** In this case, we can actually look at all three examples using one application. Let's say $x_1$ is driving speed (km/h), and $x_2$ is fuel consumption (l/km). And perhaps you are trying to predict something like the CO2 emission of a car. Here, it is kinda special because $x_2$ fuel consumption reaches to an optima when we are driving around 80-90 km/h. If we drop below that, maybe we will need to hit the the gas and the break more often, so fuel consumption raises. And when we go above this range, the aerodynamics gets pretty bad too. So Example 1 here coule be the same kind of data but collected from city-driving only (speed < 80 km/h), whereas Example 2 could be a mixture of both city and highway, and Example 3 would be highway-only (speed > 90 km/h).
+> **Application:** Interestingly, we can illustrate all three examples using one application. Let's say $x_1$ is driving speed (km/h), and $x_2$ is fuel consumption (l/km). And perhaps you are trying to predict something like the CO2 emission of a car with these features. Here, we have a special case because fuel consumption reaches an optimum when we drive around 80-90 km/h. Let's say we are driving in the city and our speed drops below that range, it is likely that we need to hit the gas and brake more often, so fuel consumption rises. And when we take it to the highway and go beyond this range, aerodynamics can get pretty bad too. So Example 4 here could be the same kind of data collected from highway-only driving (speed > 90 km/h, with positive covariance), whereas Example 5 could be a mixture of both city and highway (zero covariance), and Example 6 would be city-driving only (speed < 80 km/h, negative covariance).
 
-Alright. Now, what about Example 5 from above, but in even higher dimension?
+Alright. Now, what if we look at Example 5 above, but this time in an even higher dimension?
 
   <figure>
     <img src="example7.gif" alt="example7" style="width:41%; max-width:338px; display:block; margin:auto;">
     <figcaption style="text-align:center; font-size:0.85em; color:#888;">
-      Figure 7: Example 7 ($y$ = $x_1^2$ + $x_2^2$), where $y$ represents the vertical axis ($x_2$). This is the 3D version of Example 5 above.
+      Figure 7: Example 7 ($y$ = $x_1^2$ + $x_2^2$), where $y$ represents the vertical axis ($x_3$). This is the 3D version of Example 5 above.
     </figcaption>
   </figure>
 
-The 3D visual is a little bit messier. But I think it can be seen that this is just as bad. So regardless of whether we are projecting from 2D to 1D, or from 3D to 2D (or directly to 1D), using PCA here doesn't make a whole lot of sense.
+
+The 3D visual is a little bit messier, but the underlying idea is exactly the same. Regardless of whether we are projecting from 2D to 1D, or from 3D to 2D (or directly to 1D), using PCA here doesn't make a whole lot of sense because the reconstruction error is too large.
 
 How about this one, where the data points form a cross?
 
@@ -180,14 +181,24 @@ How about this one, where the data points form a cross?
     </figcaption>
   </figure>
 
-Basically, the points along the second principal direction are all very poorly represented once that axis is dropped. So here, using PCA is also a bad idea. 
+As we can see, once we discard the second principal direction, the data points that extend along that direction are very poorly represented. In fact, several points that were originally quite far apart can end up being projected onto almost the same location.
 
-Actually, if the data points are sitting along the two axes like that, there is really no better way to reduce a dimension even with non-linear methods. This kind of data is like inherently 2D, so they are better represented with 2 axes. 
+So using PCA here is also a bad idea. 
 
-OK, that is it for this blog. I have no more examples. 😆 
+Actually, if the data points are sitting along the two axes like that, it kinda indicates that they are inherently 2D, so we will be better off representing them with 2 axes. Even with a non-linear representation method (like an autoencoder), it is still not likely that we can reduce its dimension to 1.
 
-I hope you enjoyed the perspectives I've had on PCA. 
+## A Few Closing Thoughts
 
-Happy New Year too! I better go be with my family.
+One thing I hope these examples illustrate is that the usefulness of PCA depends heavily on the underlying structure of the data, as well as what we intend to do with it.
 
-2027-12-31
+PCA is exceptionally good at what it is designed to do. Given a fixed number of dimensions, it finds the linear subspace that preserves the most variance in the data.
+
+But whether this works well for our data is an entirely different question. And perhaps this is the question we should be asking ourselves before applying PCA.
+
+Alright, that's it for this blog. I've run out of examples. 😆
+
+I hope you enjoyed these perspectives on PCA.
+
+Happy New Year too, by the way! Alright, I'd better go be with my family now.
+
+2026-12-31
